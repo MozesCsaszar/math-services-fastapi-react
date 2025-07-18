@@ -1,0 +1,7 @@
+{
+  "python.formatting.provider": "black",
+  "python.linting.flake8Enabled": true,
+  "python.linting.enabled": true,
+  "python.formatting.blackPath": "${workspaceFolder}/backend/.venv/Scripts/black.exe",
+  "python.linting.flake8Path": "${workspaceFolder}/backend/.venv/Scripts/flake8.exe"
+}
