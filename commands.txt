@@ -1,0 +1,1 @@
+$env:PYTHONPATH = "backend"; python -m pytest ./backend/tests/test_request_logger.py
