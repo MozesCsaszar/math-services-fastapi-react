@@ -3,7 +3,7 @@
 
 class MathService:
     @staticmethod
-    def power(base: int, exponent: int) -> int:
+    def power(base: float, exponent: float) -> float:
         return base**exponent
 
     @staticmethod

@@ -1,5 +1,7 @@
 .App {
   text-align: center;
+  background: #111;
+  min-height: 100vh;
 }
 
 .App-logo {
@@ -14,18 +16,78 @@
 }
 
 .App-header {
-  background-color: #282c34;
+  background: linear-gradient(135deg, #111 60%, #ff4500 100%);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   font-size: calc(10px + 2vmin);
-  color: white;
+  color: #fff;
+}
+
+form {
+  background: #1a1a1a;
+  border: 2px solid #ff4500;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #000a;
+  display: inline-block;
+}
+
+label {
+  color: #ff4500;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+input[type="number"] {
+  background: #222;
+  color: #fff;
+  border: 1px solid #ff4500;
+  border-radius: 5px;
+  padding: 5px 10px;
+  margin: 0 8px;
+}
+
+button {
+  background: linear-gradient(90deg, #ff4500 60%, #ff9800 100%);
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 1px 4px #000a;
+  transition: background 0.2s;
+}
+button:hover {
+  background: linear-gradient(90deg, #ff9800 60%, #ff4500 100%);
+}
+
+strong {
+  color: #ff4500;
 }
 
 .App-link {
-  color: #61dafb;
+  color: #ff9800;
+}
+
+/* Central result area */
+.App-header > div {
+  background: #222;
+  border: 2px solid #ff9800;
+  border-radius: 8px;
+  color: #ff9800;
+  margin-bottom: 30px;
+  font-size: 1.3em;
+}
+
+/* Error message */
+div[style*='color: red'] {
+  color: #ff2d2d !important;
+  font-weight: bold;
 }
 
 @keyframes App-logo-spin {
