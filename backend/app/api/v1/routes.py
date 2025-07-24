@@ -31,3 +31,15 @@ async def fibonacci(n: int):
         response=str(response),
     )
     return response
+
+
+@router.get("/factorial")
+async def factorial(n: int):
+    result = MathService.factorial(n)
+    response = {"result": result}
+    RequestLogger.log_request(
+        endpoint="/factorial",
+        request_params=f"n={n}",
+        response=str(response),
+    )
+    return response

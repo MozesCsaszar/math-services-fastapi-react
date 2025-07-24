@@ -1,9 +1,11 @@
 import sqlite3
 from datetime import datetime
+import os
 
 
 class RequestLogger:
-    DB_PATH = "backend/app/request_logs.db"
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    DB_PATH = os.path.join(BASE_DIR, "..", "request_logs.db")
 
     @staticmethod
     def initialize_db():
@@ -18,7 +20,7 @@ class RequestLogger:
                 request_params TEXT,
                 response TEXT
             )
-        """
+            """
         )
         conn.commit()
         conn.close()
