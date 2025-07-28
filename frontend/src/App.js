@@ -1,25 +1,39 @@
-import './App.css';
-import { useState } from 'react';
-import Fibonacci from './components/Fibonacci';
-import Exponential from './components/Exponential';
-import Factorial from './components/Factorial';
+import "./App.css";
+
+import HistoryList from "./components/HistoryList";
+import MainLayout from "./components/MainLayout";
+import OperationsPanel from "./components/OperationsPanel";
+import { useEffect, useState } from "react";
 
 function App() {
-  const [result, setResult] = useState(null);
-  const [operation, setOperation] = useState('');
+  const [ws, setWs] = useState(null);
+
+  useEffect(() => {
+    // set up websocket connection
+    const socket = new WebSocket("ws://localhost:8000/ws/history/updates");
+
+    setWs(socket);
+
+    return () => socket.close(); // Cleanup on unmount
+  }, []);
+
+  // set up document
+  useEffect(() => {
+    document.title = "Math Operations";
+  }, []);
 
   return (
     <div className="App">
-      <header className="App-header">
-        <h2>Math Operations</h2>
-        <div style={{ margin: '20px 0', padding: '10px', border: '2px solid #61dafb', borderRadius: '8px', background: '#222', color: '#61dafb', minHeight: '40px' }}>
-          <strong>Result:</strong> {result !== null ? result : '—'}
-          {operation && <span style={{ marginLeft: 20, color: '#fff' }}><strong>Last Operation:</strong> {operation}</span>}
-        </div>
-        <Fibonacci setResult={setResult} setOperation={setOperation} />
-        <Exponential setResult={setResult} setOperation={setOperation} />
-        <Factorial setResult={setResult} setOperation={setOperation} />
-      </header>
+      <MainLayout
+        HeaderComp={() => (
+          <header className="App-header">
+            <h2>Math Operations</h2>
+          </header>
+        )}
+        LeftPanelComp={() => OperationsPanel({ ws })}
+        RightPanelComp={() => HistoryList({ ws })}
+        FooterComp={() => <></>}
+      ></MainLayout>
     </div>
   );
 }

@@ -1,21 +1,33 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
-function Fibonacci({ setResult, setOperation }) {
-  const [input, setInput] = useState('');
+function Fibonacci({ setResult, setOperation, ws }) {
+  const [input, setInput] = useState("");
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (input === '' || isNaN(input)) return;
-    const res = await fetch(`http://127.0.0.1:8000/api/v1/fibonacci?n=${input}`);
+    if (input === "" || isNaN(input)) return;
+    const res = await fetch(
+      `http://127.0.0.1:8000/api/v1/fibonacci?n=${input}`
+    );
     const data = await res.json();
+    await ws.send("update");
     setResult(data.result);
     setOperation(`Fibonacci(${input})`);
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ marginBottom: 20 }}>
+    <form onSubmit={handleSubmit}>
       <label>Fibonacci (n): </label>
-      <input type="number" value={input} onChange={e => setInput(e.target.value)} />
-      <button type="submit">Calculate</button>
+      <div>
+        <input
+          type="number"
+          value={input}
+          min="-10000"
+          max="10000"
+          placeholder="N"
+          onChange={(e) => setInput(e.target.value)}
+        />
+        <button type="submit">Calculate</button>
+      </div>
     </form>
   );
 }

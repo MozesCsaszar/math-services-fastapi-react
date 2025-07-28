@@ -1,0 +1,14 @@
+.operations-panel {
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 2px solid #ff9800;
+  border-radius: 8px;
+  background: #222;
+  color: #fff;
+  min-height: 30px;
+}
+
+.operations-panel h3 {
+  margin: 7px;
+  font-weight: normal;
+}

@@ -2,7 +2,7 @@ import os
 import sqlite3
 import tempfile
 import pytest
-from app.services.request_logger import RequestLogger
+from backend.app.services.history_serice import HistoryService
 
 
 class TestRequestLogger:
@@ -10,8 +10,8 @@ class TestRequestLogger:
     def setup_temp_db(self, monkeypatch):
         # Create a temporary file for the database
         temp_db = tempfile.NamedTemporaryFile(delete=False)
-        monkeypatch.setattr(RequestLogger, "DB_PATH", temp_db.name)
-        RequestLogger.initialize_db()
+        monkeypatch.setattr(HistoryService, "DB_PATH", temp_db.name)
+        HistoryService.initialize_db()
         yield
         temp_db.close()
         os.unlink(temp_db.name)
@@ -20,10 +20,10 @@ class TestRequestLogger:
         endpoint = "/test-endpoint"
         params = "a=1&b=2"
         response = '{"result": 3}'
-        RequestLogger.log_request(endpoint, params, response)
+        HistoryService.log_request(endpoint, params, response)
 
         # Verify log entry
-        conn = sqlite3.connect(RequestLogger.DB_PATH)
+        conn = sqlite3.connect(HistoryService.DB_PATH)
         cursor = conn.cursor()
         cursor.execute("SELECT endpoint, request_params, response FROM logs")
         row = cursor.fetchone()

@@ -1,9 +1,9 @@
-# Math service with business logic
+from decimal import Decimal
 
 
 class MathService:
     @staticmethod
-    def power(base: float, exponent: float) -> float:
+    def power(base: Decimal, exponent: Decimal) -> Decimal:
         return base**exponent
 
     @staticmethod
