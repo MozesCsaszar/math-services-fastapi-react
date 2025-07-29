@@ -1,0 +1,16 @@
+.main-layout > .content-area {
+  display: flex;
+  gap: 30px;
+  margin: 15px;
+  flex-direction: row;
+}
+
+@media (max-width: 930px) {
+  .main-layout > .content-area {
+    flex-direction: column;
+  }
+
+  .main-layout > .content-area > div {
+    margin-bottom: 20px;
+  }
+}

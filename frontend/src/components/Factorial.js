@@ -6,6 +6,9 @@ function Factorial({ setResult, setOperation, ws }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const n = Number(input);
+    if (input === "") {
+      return;
+    }
     if (!Number.isInteger(n) || n < 0) {
       setError("Please enter a positive integer");
       setResult(null);

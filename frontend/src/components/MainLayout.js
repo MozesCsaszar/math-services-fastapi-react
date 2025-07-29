@@ -1,3 +1,5 @@
+import "./MainLayout.css";
+
 const MainLayout = ({
   HeaderComp,
   LeftPanelComp,
@@ -7,15 +9,7 @@ const MainLayout = ({
   return (
     <div className="main-layout">
       {HeaderComp && <HeaderComp />}
-      <div
-        className="content-area"
-        style={{
-          display: "flex",
-          gap: "30px",
-          margin: "15px",
-          flexDirection: "row",
-        }}
-      >
+      <div className="content-area">
         <div style={{ flex: 1 }}>{LeftPanelComp && <LeftPanelComp />}</div>
         <div style={{ flex: 1 }}>{RightPanelComp && <RightPanelComp />}</div>
       </div>

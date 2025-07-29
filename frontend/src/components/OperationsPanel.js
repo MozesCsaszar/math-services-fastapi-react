@@ -13,8 +13,11 @@ const OperationsPanel = ({ ws }) => {
     <>
       <div className="operations-panel">
         <h3>
-          <strong>Result:</strong>{" "}
-          {result !== null ? formatNumber(result) : "—"}
+          <span>
+            <strong>Result:</strong>{" "}
+            {result !== null ? formatNumber(result) : "—"}
+          </span>
+
           {operation && (
             <span style={{ marginLeft: 20, color: "#fff" }}>
               <strong>Last Operation:</strong> {operation}

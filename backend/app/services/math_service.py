@@ -10,8 +10,8 @@ class MathService:
     def fibonacci(n: int) -> int:
         neg = n < 0
         n = abs(n)
-        res = 1
-        if n != 1:
+        res = 0 if n == 0 else 1
+        if n != 1 and n != 0:
             a, b = 0, 1
             for _ in range(2, n + 1):
                 a, b = b, a + b

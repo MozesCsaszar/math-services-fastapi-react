@@ -79,7 +79,6 @@ function HistoryList({ ws }) {
         </div>
         <button
           className="loading-button"
-          hidden={!loading && nrUpdates === 0}
           disabled={loading}
           onClick={() => {
             setPage(1);
@@ -117,10 +116,10 @@ function HistoryList({ ws }) {
       <div className="history-table">
         {/* Table header */}
         <div className="history-item history-header">
-          <div style={{ width: "23%" }}>Time</div>
-          <div style={{ width: "15%" }}>Endpoint</div>
+          <div style={{ width: "27%" }}>Time</div>
+          <div style={{ width: "18%" }}>Endpoint</div>
           <div style={{ flex: 1 }}>Params</div>
-          <div style={{ width: "15%" }}>Response</div>
+          <div style={{ width: "20%" }}>Response</div>
         </div>
         {/* Table content */}
         <div className="history-list">
@@ -134,14 +133,14 @@ function HistoryList({ ws }) {
                 }}
                 key={item.id || idx}
               >
-                <div style={{ width: "23%" }}>
+                <div style={{ width: "27%" }}>
                   {formatIsoDate(item.timestamp)}
                 </div>
-                <div style={{ width: "15%" }}>{item.endpoint}</div>
+                <div style={{ width: "18%" }}>{item.endpoint}</div>
                 <div style={{ flex: 1 }}>
                   <pre>{item.request_params.replaceAll("&", "\n")}</pre>
                 </div>
-                <div style={{ width: "15%" }}>
+                <div style={{ width: "20%" }}>
                   {formatNumber(
                     JSON.parse(item.response.replaceAll("'", '"'))["result"]
                   )}

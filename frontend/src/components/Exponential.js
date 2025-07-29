@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import "./Exponential.css";
 
 function Exponential({ setResult, setOperation, ws }) {
   const [base, setBase] = useState("");
@@ -31,19 +32,21 @@ function Exponential({ setResult, setOperation, ws }) {
       <label>
         Exponential (base<sup>exponent</sup>):{" "}
       </label>
-      <div>
-        <input
-          type="number"
-          value={base}
-          onChange={(e) => setBase(e.target.value)}
-          placeholder="Base"
-        />
-        <input
-          type="number"
-          value={exponent}
-          onChange={(e) => setExponent(e.target.value)}
-          placeholder="Exponent"
-        />
+      <div className="exponential-div">
+        <div className="exponential-inputs">
+          <input
+            type="number"
+            value={base}
+            onChange={(e) => setBase(e.target.value)}
+            placeholder="Base"
+          />
+          <input
+            type="number"
+            value={exponent}
+            onChange={(e) => setExponent(e.target.value)}
+            placeholder="Exponent"
+          />
+        </div>
 
         <button type="submit">Calculate</button>
       </div>

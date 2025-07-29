@@ -1,9 +1,9 @@
 # API routes for math operations (v1)
 
-from decimal import Decimal
-from fastapi import APIRouter
+from fastapi import APIRouter, Query, HTTPException
 from app.services.math_service import MathService
 from app.services.history_serice import HistoryService
+from decimal import Decimal
 
 router = APIRouter()
 
@@ -12,6 +12,26 @@ HistoryService.initialize_db()
 
 @router.get("/power")
 async def power(base: Decimal, exponent: Decimal):
+    # validate
+    if base < 0 and exponent != int(exponent):
+        raise HTTPException(
+            status_code=422,
+            detail="Base cannot be negative when exponent is not an integer.",
+        )
+    # avoid zero base with zero or negative exponent
+    if base == 0 and exponent <= 0:
+        raise HTTPException(
+            status_code=422,
+            detail="Base cannot be zero when exponent is zero or negative.",
+        )
+    # avoid large return values
+    if abs(Decimal.log10(abs(base))) * abs(exponent) > 4000:
+        raise HTTPException(
+            status_code=422,
+            detail="Result is too large to handle.",
+        )
+
+    # calculate power
     result = MathService.power(base, exponent)
     response = {"result": str(result)}
     HistoryService.log_request(
@@ -23,7 +43,7 @@ async def power(base: Decimal, exponent: Decimal):
 
 
 @router.get("/fibonacci")
-async def fibonacci(n: int):
+async def fibonacci(n: int = Query(..., ge=-10000, le=10000)):
     result = MathService.fibonacci(n)
     response = {"result": str(result)}
     HistoryService.log_request(
@@ -35,7 +55,7 @@ async def fibonacci(n: int):
 
 
 @router.get("/factorial")
-async def factorial(n: int):
+async def factorial(n: int = Query(..., ge=0, le=1000)):
     result = MathService.factorial(n)
     response = {"result": str(result)}
     HistoryService.log_request(

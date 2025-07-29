@@ -9,7 +9,10 @@ function formatNumber(value, floatPrecision = 3, threshold = 1e10) {
       return (value < 0 ? "-" : "+") + "∞";
     }
     // Convert to exponential if too large
-    if (Math.abs(value) >= threshold || Math.abs(value) < 1e-3) {
+    if (
+      Math.abs(value) >= threshold ||
+      (Math.abs(value) < 1e-3 && value != 0)
+    ) {
       console.log(value);
       return value.toExponential(floatPrecision);
     }
