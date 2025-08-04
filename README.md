@@ -14,7 +14,8 @@ A full-stack web application for performing and logging math operations (Fibonac
 
 - Calculate Fibonacci, Exponential, and Factorial values
 - Centralized result display and last operation
-- API access history with pagination and real-time updates
+- API access history with pagination and real-time updates, with automatic reconnection to websocket
+- Adaptive frontend design with respect to screen width changes
 
 ## Local Setup Instructions
 
