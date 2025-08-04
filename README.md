@@ -4,11 +4,10 @@ A full-stack web application for performing and logging math operations (Fibonac
 
 ## Tech Stack
 
-- **Frontend:** React (JavaScript)
+- **Frontend:** React (JavaScript) + CSS
 - **Backend:** FastAPI (Python)
 - **Database:** SQLite (for request/history logging)
 - **WebSocket:** Real-time updates for API history
-- **Styling:** Custom CSS (black, red, orange theme)
 
 ## Features
 
