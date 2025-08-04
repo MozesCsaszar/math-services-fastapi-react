@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { fetchWithErrorHandling } from "../api/fetchWithErrorHandling";
 
 function Factorial({ setResult, setOperation, ws }) {
   const [input, setInput] = useState("");
@@ -16,10 +17,10 @@ function Factorial({ setResult, setOperation, ws }) {
       return;
     }
     setError("");
-    const res = await fetch(
+    const data = await fetchWithErrorHandling(
       `http://127.0.0.1:8000/api/v1/factorial?n=${input}`
     );
-    const data = await res.json();
+
     await ws.send("update");
     setResult(data.result);
     setOperation(`Factorial(${n}!)`);

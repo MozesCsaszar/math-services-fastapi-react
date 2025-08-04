@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { formatNumber } from "../helpers/numeric_display";
 import { formatIsoDate } from "../helpers/date_display";
 import "./HistoryList.css";
+import { fetchWithErrorHandling } from "../api/fetchWithErrorHandling";
 
 function HistoryList({ ws }) {
   const [history, setHistory] = useState([]);
@@ -17,17 +18,20 @@ function HistoryList({ ws }) {
   // fetch the current page of history
   const getPage = useCallback(() => {
     setLoading(true);
-    fetch(
+    fetchWithErrorHandling(
       `http://127.0.0.1:8000/api/v1/history?page=${page}&page_size=${pageSize}`
-    )
-      .then((res) => res.json())
-      .then((data) => {
+    ).then(
+      (data) => {
         setHistory(data.history || []);
         setTotalCount(data.total_count || 1);
         setMaxPage(Math.ceil(data.total_count / pageSize) || 1);
         setLoading(false);
         setNrUpdates(0);
-      });
+      },
+      (error) => {
+        setLoading(false);
+      }
+    );
   }, [page, pageSize]);
 
   // // Handle WebSocket connection and updates
@@ -53,7 +57,8 @@ function HistoryList({ ws }) {
     }
   }, [nrUpdates]);
 
-  console.log(history);
+  const displayReload =
+    (page === 1 && history.length === 0) || loading || nrUpdates !== 0;
 
   return (
     <div className="history-tab" style={{ flex: 1 }}>
@@ -91,18 +96,23 @@ function HistoryList({ ws }) {
             transform: "translateY(-50%)",
             marginRight: 0,
             marginLeft: "auto",
-            display: !loading && nrUpdates === 0 ? "none" : "block",
+            display: !displayReload ? "none" : "block",
           }}
         >
           {loading ? (
             <span className="spinner"></span>
           ) : (
             <div>
-              {nrUpdates === 1 ? (
+              {/* when fetch was unsucessfull */}
+              {page === 1 && history.length === 0 ? (
+                "Reload"
+              ) : // when there is one update
+              nrUpdates === 1 ? (
                 <>
                   There is <b>1</b> update...
                 </>
               ) : (
+                // when there are multiple updates
                 <>
                   There are <b>{nrUpdates}</b> updates...{" "}
                 </>

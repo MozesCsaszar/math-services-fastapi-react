@@ -1,14 +1,14 @@
 import React, { useState } from "react";
+import { fetchWithErrorHandling } from "../api/fetchWithErrorHandling";
 
 function Fibonacci({ setResult, setOperation, ws }) {
   const [input, setInput] = useState("");
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (input === "" || isNaN(input)) return;
-    const res = await fetch(
+    const data = await fetchWithErrorHandling(
       `http://127.0.0.1:8000/api/v1/fibonacci?n=${input}`
     );
-    const data = await res.json();
     await ws.send("update");
     setResult(data.result);
     setOperation(`Fibonacci(${input})`);

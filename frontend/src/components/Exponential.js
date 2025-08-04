@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./Exponential.css";
+import { fetchWithErrorHandling } from "../api/fetchWithErrorHandling";
 
 function Exponential({ setResult, setOperation, ws }) {
   const [base, setBase] = useState("");
@@ -18,11 +19,10 @@ function Exponential({ setResult, setOperation, ws }) {
         4000
     )
       return;
-    const res = await fetch(
+    const data = await fetchWithErrorHandling(
       `http://127.0.0.1:8000/api/v1/power?base=${base}&exponent=${exponent}`
     );
 
-    const data = await res.json();
     await ws.send("update");
     setResult(data.result);
     setOperation(`Exponential(${base}^${exponent})`);
