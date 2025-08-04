@@ -1,6 +1,6 @@
 # websocket/routes.py
 from fastapi import APIRouter, WebSocket
-from websocket.manager import manager
+from app.websocket.manager import manager
 
 ws_router = APIRouter()
 
