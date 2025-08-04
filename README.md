@@ -20,7 +20,7 @@ A full-stack web application for performing and logging math operations (Fibonac
 
 ### Prerequisites
 
-- Python 3.8+
+- Python 3.12.7+ (tested on 3.12.7 and 3.13.5)
 - Node.js & npm
 
 ### Backend Setup
